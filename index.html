@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>语音转文字</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>语音转文字</h1>
+            <p>支持实时录音和音频文件识别</p>
+        </div>
+        
+        <div class="input-container">
+            <div class="tab-buttons">
+                <button id="micTab" class="tab-button active">实时录音</button>
+                <button id="fileTab" class="tab-button">音频文件</button>
+            </div>
+            
+            <div id="micSection" class="input-section active">
+                <div class="microphone-container">
+                    <button id="micButton" class="mic-button">
+                        <svg class="mic-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 1a4 4 0 0 0-4 4v6a4 4 0 0 0 8 0V5a4 4 0 0 0-4-4z"/>
+                            <path d="M19 10v1a7 7 0 0 1-14 0v-1"/>
+                            <line x1="12" y1="19" x2="12" y2="23"/>
+                            <line x1="8" y1="23" x2="16" y2="23"/>
+                        </svg>
+                    </button>
+                    <div class="status-text" id="statusText">点击开始录音</div>
+                </div>
+            </div>
+            
+            <div id="fileSection" class="input-section">
+                <div class="file-upload-container">
+                    <div class="upload-area" id="uploadArea">
+                        <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="7,10 12,5 17,10"/>
+                            <line x1="12" y1="5" x2="12" y2="15"/>
+                        </svg>
+                        <div class="upload-text">
+                            <div class="upload-title">选择音频文件</div>
+                            <div class="upload-subtitle">支持 MP3, WAV, M4A 格式</div>
+                        </div>
+                        <input type="file" id="audioFile" accept="audio/*" style="display: none;">
+                    </div>
+                    <div class="file-info" id="fileInfo" style="display: none;">
+                        <div class="file-name" id="fileName"></div>
+                        <button id="processButton" class="process-button">开始识别</button>
+                    </div>
+                    <div class="progress-container" id="progressContainer" style="display: none;">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                        <div class="progress-text" id="progressText">处理中...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="result-container">
+            <div class="result-header">
+                <h3>转换结果</h3>
+                <button id="clearButton" class="clear-button">清空</button>
+            </div>
+            <div class="result-text" id="resultText">
+                <div class="placeholder">转换的文字将显示在这里...</div>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <button id="copyButton" class="control-button" disabled>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+                复制文本
+            </button>
+            <button id="aiSummaryButton" class="control-button ai-button" disabled>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="3"/>
+                    <path d="M12 1v6m0 6v6m11-7h-6m-6 0H1"/>
+                </svg>
+                AI总结
+            </button>
+            <button id="downloadButton" class="control-button" disabled>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                    <polyline points="7,10 12,15 17,10"/>
+                    <line x1="12" y1="15" x2="12" y2="3"/>
+                </svg>
+                下载Word
+            </button>
+        </div>
+        
+        <!-- AI总结区域 -->
+        <div class="ai-section" id="aiSection" style="display: none;">
+            <div class="ai-header">
+                <h3>🤖 AI智能总结</h3>
+            </div>
+            <div class="ai-result" id="aiResult">
+                <div class="ai-placeholder">AI正在分析内容，请稍候...</div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
